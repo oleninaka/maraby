@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Марабушка · и кошка Мелисса 🐾</title>
+<style>
+:root{
+  --deep:#17402f;
+  --green:#2d6a4f;
+  --mid:#40916c;
+  --light:#74c69d;
+  --pale:#b7e4c7;
+  --ink:#1d4a36;
+  --glass:rgba(255,255,255,.42);
+  --glass-brd:rgba(255,255,255,.85);
+}
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body{
+  font-family:'Segoe UI', system-ui, sans-serif;
+  color:var(--ink);
+  background:linear-gradient(160deg,#eefaf2 0%,#d7f0e0 55%,#c3e7d2 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── фон ── */
+.plate{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.blob{ position:absolute; border-radius:50%; filter:blur(90px); opacity:.55; }
+.b1{ width:560px; height:560px; background:radial-gradient(circle at 30% 30%,#bff0d2,#6fc69d); top:-140px; left:-160px; animation:drift 20s ease-in-out infinite; }
+.b2{ width:640px; height:640px; background:radial-gradient(circle at 60% 40%,#9be0bc,#5aa882); bottom:-220px; right:-200px; animation:drift 26s ease-in-out infinite reverse; }
+.b3{ width:300px; height:300px; background:radial-gradient(circle,#d9f7e4,#a5e2c0); top:38%; left:58%; animation:drift 16s ease-in-out infinite 4s; }
+@keyframes drift{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(28px,-26px) scale(1.08); } }
+.dust{ position:absolute; border-radius:50%; background:rgba(255,255,255,.85); animation:rise linear infinite; }
+@keyframes rise{ 0%{ transform:translateY(100vh); opacity:0; } 8%{ opacity:.7; } 100%{ transform:translateY(-12vh) translateX(28px); opacity:0; } }
+
+/* ── прогресс скролла ── */
+#prog{ position:fixed; top:0; left:0; height:4px; width:0; z-index:1000; border-radius:0 4px 4px 0; background:linear-gradient(90deg,var(--green),var(--light)); box-shadow:0 0 12px var(--light); }
+
+/* ── курсор ── */
+body, a, button, .btn, .discord, .fact, .av { cursor:none; }
+.cur{ position:fixed; left:0; top:0; pointer-events:none; z-index:9999; }
+.cur-dot{ width:14px; height:14px; border-radius:50%; background:linear-gradient(135deg,var(--light),var(--green)); box-shadow:0 0 14px rgba(116,198,157,.9); transform:translate(-50%,-50%); transition:transform .12s ease; }
+.cur-dot.down{ transform:translate(-50%,-50%) scale(.55); }
+.cur-halo{ width:44px; height:44px; border-radius:50%; border:2px solid rgba(45,106,79,.4); transform:translate(-50%,-50%); transition:width .25s ease, height .25s ease, border-color .25s ease, background .25s ease; }
+.cur-halo.on{ width:62px; height:62px; border-color:var(--mid); background:rgba(183,228,199,.25); }
+.trail{ position:fixed; width:7px; height:7px; border-radius:50%; background:rgba(64,145,108,.55); pointer-events:none; z-index:9998; opacity:0; transition:opacity .5s ease, transform .5s ease; }
+
+/* ── раскладка ── */
+.page{ position:relative; z-index:2; max-width:860px; margin:0 auto; padding:64px 22px 90px; display:flex; flex-direction:column; gap:26px; }
+
+/* ── жидкое стекло ── */
+.glass{
+  position:relative;
+  background:var(--glass);
+  border:1px solid var(--glass-brd);
+  border-radius:30px;
+  box-shadow:0 10px 40px rgba(27,67,50,.12), inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter:blur(26px) saturate(190%);
+  -webkit-backdrop-filter:blur(26px) saturate(190%);
+  overflow:hidden;
+}
+.glass::before{
+  content:"";
+  position:absolute; inset:0;
+  border-radius:inherit;
+  background:linear-gradient(120deg,rgba(255,255,255,.5),transparent 42%);
+  pointer-events:none;
+}
+
+/* ── появление при скролле ── */
+.rev{ opacity:0; transform:translateY(46px); transition:opacity .8s ease, transform .8s cubic-bezier(.22,.7,.35,1); }
+.rev.up{ opacity:1; transform:none; }
+
+/* ── шапка ── */
+.hero{ padding:58px 42px 40px; text-align:center; }
+.hero .sheen{
+  position:absolute; inset:0;
+  background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.6) 50%,transparent 80%);
+  transform:translateX(-140%);
+  animation:sheen 7.5s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes sheen{ 0%,45%{ transform:translateX(-140%); } 75%,100%{ transform:translateX(140%); } }
+.av{
+  position:relative;
+  width:168px; height:168px;
+  margin:0 auto 24px;
+  padding:7px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--light),var(--green));
+  box-shadow:0 18px 46px rgba(45,106,79,.32);
+  animation:arrive .8s cubic-bezier(.2,1.8,.4,1) both;
+}
+.av img{ width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; border:3px solid #fff; transition:transform .35s ease; }
+.av:hover img{ transform:scale(1.05) rotate(-2deg); }
+@keyframes arrive{ from{ opacity:0; transform:scale(.45) rotate(-8deg); } to{ opacity:1; transform:scale(1) rotate(0); } }
+
+h1{
+  font-size:clamp(38px,7vw,58px);
+  letter-spacing:.5px;
+  background:linear-gradient(120deg,var(--deep),var(--mid),var(--green));
+  background-size:220%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent;
+  animation:flow 6s ease-in-out infinite;
+}
+@keyframes flow{ 0%,100%{ background-position:0%; } 50%{ background-position:100%; } }
+
+.badge{
+  display:inline-block;
+  margin-top:14px;
+  padding:7px 18px;
+  border-radius:999px;
+  background:rgba(116,198,157,.25);
+  border:1px solid rgba(116,198,157,.6);
+  font-size:12.5px;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--green);
+}
+.hero-hi{ margin-top:20px; font-size:18.5px; line-height:1.7; }
+.hero-hi b{ color:var(--mid); }
+.hero-sub{ display:inline-block; margin-top:8px; font-size:14px; color:#5f8f76; }
+
+/* ── бегущая строка ── */
+.marquee{ padding:13px 0; white-space:nowrap; }
+.marquee-track{ display:inline-block; animation:mq 22s linear infinite; font-size:15px; letter-spacing:1px; color:rgba(29,74,54,.75); }
+.marquee-track span{ display:inline-block; margin:0 26px; }
+@keyframes mq{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+/* ── секции ── */
+.sec{ padding:42px 40px; }
+.eyebrow{ display:block; margin-bottom:8px; font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--mid); }
+.sec h2{ display:flex; align-items:center; gap:12px; margin-bottom:18px; font-size:26px; }
+.sec p{ font-size:16.5px; line-height:1.85; }
+
+/* ── карточки фактов ── */
+.facts{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-top:22px; }
+.fact{
+  position:relative;
+  overflow:hidden;
+  padding:22px 16px;
+  text-align:center;
+  border-radius:22px;
+  background:rgba(255,255,255,.5);
+  border:1px solid rgba(255,255,255,.85);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.fact:hover{ transform:translateY(-6px); box-shadow:0 16px 34px rgba(45,106,79,.16); }
+.fact:active{ transform:translateY(-2px) scale(.98); }
+.fact .ic{ display:block; margin-bottom:12px; font-size:34px; filter:drop-shadow(0 4px 8px rgba(45,106,79,.18)); }
+.fact .tx{ font-size:14.5px; line-height:1.55; color:var(--ink); }
+
+/* ── рябь при клике ── */
+.ripple-wrap{ position:relative; overflow:hidden; }
+.ripple{
+  position:absolute;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(116,198,157,.5),rgba(116,198,157,0) 65%);
+  transform:scale(0);
+  pointer-events:none;
+  animation:rip .7s ease-out forwards;
+}
+@keyframes rip{ to{ transform:scale(1); opacity:0; } }
+
+/* ── статистика ── */
+.statline{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-top:22px; }
+.stat{ padding:16px; text-align:center; border-radius:18px; background:rgba(255,255,255,.45); border:1px solid rgba(255,255,255,.7); }
+.stat .n{
+  font-size:26px; font-weight:800;
+  background:linear-gradient(135deg,var(--mid),var(--green));
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+}
+.stat .l{ margin-top:4px; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#5f8f76; }
+
+/* ── сказка ── */
+.tale{
+  position:relative;
+  margin-top:22px;
+  padding:34px 36px;
+  border-radius:24px;
+  background:rgba(255,255,255,.55);
+  border:1px solid rgba(255,255,255,.9);
+  font-size:16.5px;
+  line-height:2;
+  color:#1f4035;
+}
+.tale-head{ display:flex; align-items:center; gap:12px; margin:2px 0 18px; padding-bottom:14px; border-bottom:1px dashed rgba(45,106,79,.35); }
+.tale-head .b{
+  width:44px; height:44px; flex:0 0 44px;
+  border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+  background:linear-gradient(135deg,var(--light),var(--green));
+  box-shadow:0 8px 18px rgba(45,106,79,.22);
+}
+.tale-head .t{ font-weight:700; font-size:18px; color:var(--deep); }
+.tale-head .s{ font-size:12px; color:var(--mid); letter-spacing:1px; text-transform:uppercase; }
+.tale p{ margin-bottom:16px; text-indent:28px; }
+.tale p:last-of-type{ margin-bottom:0; }
+.tale p.drop::first-letter{ float:left; margin:4px 12px 0 0; font-size:58px; line-height:.85; font-weight:800; color:var(--green); }
+.tale-end{ display:block; margin-top:18px; text-align:right; font-weight:700; font-size:15px; color:var(--mid); }
+
+/* ── Discord ── */
+.center{ text-align:center; }
+.center h2{ justify-content:center; }
+.dc-lead{ max-width:520px; margin:0 auto; }
+.dc-wrap{ display:flex; justify-content:center; margin-top:22px; }
+.discord{
+  display:inline-flex; align-items:center; gap:11px;
+  padding:14px 26px;
+  border-radius:999px;
+  background:rgba(255,255,255,.55);
+  border:1.5px solid var(--pale);
+  font-size:16px;
+  color:var(--deep);
+  user-select:none;
+  transition:transform .22s ease, box-shadow .22s ease;
+}
+.discord:hover{ transform:translateY(-4px); box-shadow:0 16px 30px rgba(45,106,79,.22); }
+.discord:active{ transform:translateY(-1px) scale(.97); }
+.discord code{ font-family:Consolas, monospace; font-weight:700; letter-spacing:.5px; }
+.hint{ margin-top:13px; text-align:center; font-size:12.5px; color:#6b9c82; }
+
+/* ── уведомление о копировании ── */
+.toast{
+  position:fixed; left:50%; bottom:34px;
+  transform:translateX(-50%) translateY(120px);
+  opacity:0;
+  padding:12px 26px;
+  border-radius:999px;
+  background:#0d251d;
+  color:#eafaf0;
+  font-size:14px;
+  z-index:1000;
+  transition:transform .4s cubic-bezier(.2,1.5,.4,1), opacity .4s ease;
+  pointer-events:none;
+}
+.toast.show{ transform:translateX(-50%) translateY(0); opacity:1; }
+
+footer{ margin-top:6px; padding-bottom:14px; text-align:center; font-size:13px; color:#79ad92; }
+
+@media (max-width:600px){
+  .hero{ padding:42px 20px 30px; }
+  .sec{ padding:30px 20px; }
+  .tale{ padding:28px 22px; }
+}
+</style>
+<noscript><style>.rev{ opacity:1; transform:none; }</style></noscript>
+</head>
+<body>
+
+<div class="plate">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<div id="prog"></div>
+<div class="cur cur-dot" id="cd"></div>
+<div class="cur cur-halo" id="ch"></div>
+
+<main class="page">
+
+  <header class="glass hero rev up">
+    <div class="sheen"></div>
+    <div class="av"><img src="avatar.png" alt="Марабушка" onerror="this.remove()"></div>
+    <h1>Марабушка</h1>
+    <span class="badge">человек-кошка · легенда · друг</span>
+    <p class="hero-hi">Кошка <b>Мелисса</b> передаёт привет! 🐈‍⬛💚</p>
+    <span class="hero-sub">нажми на карточки — они нажимаются</span>
+  </header>
+
+  <div class="glass marquee">
+    <div class="marquee-track">
+      <span>🐾 Мелисса 💚 Марабушка</span>
+      <span>🌿 лучшая кошка на свете</span>
+      <span>🐾 объятия каждый вечер</span>
+      <span>🌿 мурчание 24/7</span>
+      <span>🐾 первая на коленях</span>
+      <span>🐾 Мелисса 💚 Марабушка</span>
+      <span>🌿 лучшая кошка на свете</span>
+      <span>🐾 объятия каждый вечер</span>
+      <span>🌿 мурчание 24/7</span>
+      <span>🐾 первая на коленях</span>
+    </div>
+  </div>
+
+  <section class="glass sec rev">
+    <span class="eyebrow">почему она — его</span>
+    <h2>💚 Про любовь к Мелиссе</h2>
+    <p>
+      У Марабушки есть самая любимая кошка на свете — <b>Мелисса</b>.
+      Она приходит к нему первой, когда грустно, и первой забирает лучший тёплый плед.
+      Это не «хозяин и питомец» — это семья. Мелисса выбрала его, и он выбрал её.
+    </p>
+    <div class="facts">
+      <div class="fact ripple-wrap"><span class="ic">🤗</span><span class="tx">Выбирает именно его колени</span></div>
+      <div class="fact ripple-wrap"><span class="ic">🐟</span><span class="tx">Лучший открыватель консервов</span></div>
+      <div class="fact ripple-wrap"><span class="ic">🌙</span><span class="tx">Ночные объятия каждый день</span></div>
+      <div class="fact ripple-wrap"><span class="ic">🧶</span><span class="tx">Игрушек всегда максимально</span></div>
+      <div class="fact ripple-wrap"><span class="ic">🛋️</span><span class="tx">Тёплый плед — по праву её</span></div>
+    </div>
+    <div class="statline">
+      <div class="stat"><div class="n">∞</div><div class="l">объятий</div></div>
+      <div class="stat"><div class="n">1</div><div class="l">самая любимая кошка</div></div>
+      <div class="stat"><div class="n">🐾</div><div class="l">следов на клавиатуре</div></div>
+      <div class="stat"><div class="n">💚</div><div class="l">любви</div></div>
+    </div>
+  </section>
+
+  <section class="glass sec rev">
+    <span class="eyebrow">сказка на ночь</span>
+    <h2>📖 Марабушка и Мелисса</h2>
+    <div class="tale">
+      <div class="tale-head">
+        <div class="b">🐈‍⬛</div>
+        <div>
+          <div class="t">Великая охота на мышку</div>
+          <div class="s">сказка · из жизни</div>
+        </div>
+      </div>
+      <p class="drop">Однажды вечером, когда за окном шумел летний дождь, Марабушка заметил на ковре маленький клубок шерсти. Это была Мелисса — очень серьёзная, ведь у неё оставался один неиспользованный час игривости, и тратить его было нельзя.</p>
+      <p>«Поймай меня», — сказала Мелисса одним только взглядом и метнулась под диван. Марабушка схватил мышку на верёвочке — и великая охота началась. Они штурмовали гору подушек, пересекали кухню бесшумным галопом, попадали в ловушки из одеяла и даже из забытых носков.</p>
+      <p>Когда мышка была поймана в финальном прыжке, Мелисса гордо урчала — будто это она всё придумала. А потом устроилась у него на коленях и уснула, и дождь за окном затих, чтобы не мешать.</p>
+      <p>С тех пор каждый дождливый вечер они играют в эту охоту. И это лучшая сказка — потому что она настоящая.</p>
+      <span class="tale-end">Конец 🐾 · Мелисса одобряет</span>
+    </div>
+  </section>
+
+  <section class="glass sec center rev">
+    <span class="eyebrow">контакты</span>
+    <h2>📡 Найти Марабушку</h2>
+    <p class="dc-lead">Напиши ему — он отвечает быстро, особенно если рядом сидит довольная Мелисса.</p>
+    <div class="dc-wrap">
+      <div class="discord ripple-wrap" id="dc">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#5865F2">
+          <path d="M20.3 4.4A19.8 19.8 0 0 0 15.9 3l-.2.4c1.6.4 3 1.1 4.3 2A16.2 16.2 0 0 0 12 3.9c-2.8 0-5.5.5-8 1.5 1.3-.9 2.7-1.6 4.3-2L8.1 3a19.8 19.8 0 0 0-4.4 1.4C1.5 8.5.9 12.5 1.2 16.4c1.8 1.3 3.5 2.1 5.2 2.6l1.1-1.7c-.9-.3-1.7-.7-2.5-1.3l.6-.5c1.9.9 4 1.4 6.4 1.4s4.5-.5 6.4-1.4l.6.5c-.8.6-1.6 1-2.5 1.3l1.1 1.7c1.7-.5 3.4-1.3 5.2-2.6.4-4.6-.7-8.6-2.5-12ZM8.7 14.2c-.9 0-1.7-.8-1.7-1.9s.8-1.9 1.7-1.9 1.7.9 1.7 1.9c0 1-.8 1.9-1.7 1.9Zm6.6 0c-.9 0-1.7-.8-1.7-1.9s.8-1.9 1.7-1.9 1.7.9 1.7 1.9c0 1-.8 1.9-1.7 1.9Z"/>
+        </svg>
+        <code id="dcid">706159837808951328</code>
+      </div>
+    </div>
+    <p class="hint">Discord ID — нажми, чтобы скопировать</p>
+  </section>
+
+  <footer>сделано с 💚 и одной очень довольной кошкой · Мелисса одобряет</footer>
+
+</main>
+
+<div class="toast" id="toast">Скопировано ✓</div>
+
+<script>
+(function(){
+  // прогресс
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var d = document.documentElement;
+    var max = d.scrollHeight - innerHeight;
+    prog.style.width = (max > 0 ? (d.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  // появление при скролле
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting){
+        e.target.classList.add('up');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold:.1 });
+  document.querySelectorAll('.rev').forEach(function(el){
+    if (el.classList.contains('up')) return;
+    io.observe(el);
+  });
+
+  // пылинки
+  var plate = document.querySelector('.plate');
+  for (var i = 0; i < 14; i++){
+    var d = document.createElement('div');
+    d.className = 'dust';
+    var sz = 2 + Math.random() * 4;
+    d.style.left = (Math.random() * 100) + 'vw';
+    d.style.width = sz + 'px';
+    d.style.height = sz + 'px';
+    d.style.animationDuration = (9 + Math.random() * 14) + 's';
+    d.style.animationDelay = (-Math.random() * 20) + 's';
+    plate.appendChild(d);
+  }
+
+  // курсор
+  var cd = document.getElementById('cd');
+  var ch = document.getElementById('ch');
+  var mx = innerWidth / 2, my = innerHeight / 2;
+  var hx = mx, hy = my;
+
+  addEventListener('mousemove', function(e){ mx = e.clientX; my = e.clientY; });
+  addEventListener('mousedown', function(){ cd.classList.add('down'); });
+  addEventListener('mouseup', function(){ cd.classList.remove('down'); });
+
+  document.querySelectorAll('.fact, .discord, .av').forEach(function(el){
+    el.addEventListener('mouseenter', function(){ ch.classList.add('on'); });
+    el.addEventListener('mouseleave', function(){ ch.classList.remove('on'); });
+  });
+
+  var last = 0;
+  addEventListener('mousemove', function(e){
+    var n = Date.now();
+    if (n - last > 160 && Math.hypot(e.movementX, e.movementY) > 16){
+      last = n;
+      var t = document.createElement('div');
+      t.className = 'trail';
+      t.style.left = e.clientX + 'px';
+      t.style.top = e.clientY + 'px';
+      document.body.appendChild(t);
+      requestAnimationFrame(function(){ t.style.opacity = '1'; });
+      setTimeout(function(){ t.style.opacity = '0'; }, 80);
+      setTimeout(function(){ t.remove(); }, 640);
+    }
+  });
+
+  (function loop(){
+    hx += (mx - hx) * .14;
+    hy += (my - hy) * .14;
+    cd.style.left = mx + 'px';
+    cd.style.top = my + 'px';
+    ch.style.left = hx + 'px';
+    ch.style.top = hy + 'px';
+    requestAnimationFrame(loop);
+  })();
+
+  // рябь при клике
+  document.addEventListener('pointerdown', function(e){
+    var el = e.target.closest('.ripple-wrap');
+    if (!el) return;
+    var r = document.createElement('span');
+    r.className = 'ripple';
+    var rc = el.getBoundingClientRect();
+    var size = Math.max(rc.width, rc.height) * 1.4;
+    r.style.width = size + 'px';
+    r.style.height = size + 'px';
+    r.style.left = (e.clientX - rc.left - size / 2) + 'px';
+    r.style.top = (e.clientY - rc.top - size / 2) + 'px';
+    el.appendChild(r);
+    setTimeout(function(){ r.remove(); }, 720);
+  });
+
+  // копирование Discord ID
+  var dc = document.getElementById('dc');
+  var toast = document.getElementById('toast');
+  dc.addEventListener('click', function(){
+    var id = document.getElementById('dcid').textContent;
+    function show(){
+      toast.classList.add('show');
+      setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(id).then(show, function(){ fallback(); });
+    } else {
+      fallback();
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = id;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      show();
+    }
+  });
+})();
+</script>
+</body>
+</html>
